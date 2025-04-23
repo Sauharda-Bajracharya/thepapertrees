@@ -1,0 +1,81 @@
+body {
+  margin: 0;
+  background-color: var(--white);
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: var(--white);
+  font-family: "PP Neue Montreal", sans-serif;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #0b1215;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #0b1415;
+  cursor: pointer;
+  text-transform: uppercase;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--black);
+    text-decoration: none;
+    gap: 5px;
+
+    img {
+      width: clamp(50px, 55px, 60px);
+      height: auto;
+    }
+  }
+}
+
+.logo span {
+  a {
+    font-size: var(--logo-font-size);
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--black);
+    font-family: "Classima";
+  }
+}
+
+@media (min-width: 460px) and (max-width: 768px) {
+  .navbar {
+    padding: 15px 35px;
+  }
+
+  .nav-item span {
+    display: none;
+  }
+}
+
+@media (min-width: 260px) and (max-width: 460px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+  .nav-item span {
+    display: none;
+  }
+
+  .logo span {
+    font-size: 1.5rem;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: var(--black);
+}

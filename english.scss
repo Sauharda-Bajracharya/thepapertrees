@@ -1,0 +1,211 @@
+.sidebar {
+  width: 200px;
+  padding: 50px;
+  position: fixed;
+  overflow-y: auto;
+  font-family: "PP Mori", sans-serif;
+  height: 150vh;
+  border-right: 2px solid black;
+}
+
+.sidebar h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border: none;
+  background: var(--white);
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  border-radius: 5px;
+  transition: 0.2s all;
+}
+
+.sidebar button:hover {
+  background: #b3b3b3;
+}
+
+.book-container {
+  margin-left: 270px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  flex-grow: 1;
+  max-width: calc(100% - 270px);
+  font-family: "PP Mori", sans-serif;
+}
+
+.book {
+  text-align: center;
+  padding: 30px;
+  border-radius: 8px;
+  transition: transform 0.23s ease-in-out;
+  cursor: pointer;
+}
+
+.book:hover {
+  transform: scale(1.05);
+
+  img {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  }
+}
+
+.book img {
+  width: 200px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: -20px 10px 20px rgba(207, 207, 207, 0.4);
+}
+
+.book h3 {
+  font-size: 16px;
+  margin: 10px 0 -5px;
+}
+
+.book p {
+  font-size: 14px;
+  color: #555;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.price {
+  font-weight: bolder;
+  margin-top: 5px;
+}
+
+@media screen and (max-width: 1600px) {
+  .book-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+// Genre Dropdown Responsive
+.genre-dropdown {
+  display: none;
+  padding: 20px;
+  text-align: center;
+  font-family: "PP Mori", sans-serif;
+
+  label {
+    margin-right: 5px;
+  }
+
+  select {
+    padding: 10px;
+    font-size: 16px;
+    width: 60%;
+    max-width: 300px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .book-container {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .genre-dropdown {
+    display: block;
+  }
+
+  .book-container {
+    margin-left: 0;
+    max-width: 100%;
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .book {
+    padding: 10px;
+
+    img {
+      width: 160px;
+      height: 240px;
+    }
+  }
+}
+
+@media screen and (max-width: 412px) {
+  .book {
+    img {
+      width: 100px;
+      height: 150px;
+    }
+  }
+
+  .genre-dropdown {
+    font-size: 12px;
+  }
+}
+
+.search-bar {
+  display: grid;
+  text-align: center;
+  padding: 10px;
+  margin-left: 310px;
+  padding: 20px;
+  font-family: "PP Mori", sans-serif;
+  margin-bottom: -50px;
+
+  input[type="text"] {
+    width: 30%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px;
+    flex-grow: 1;
+    background-color: var(--white);
+    color: var(--black);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .search-bar {
+    display: grid;
+    text-align: center;
+    padding: 10px;
+    margin-left: 60px;
+    padding: 20px;
+    font-family: "PP Mori", sans-serif;
+    margin-bottom: -20px;
+    margin-top: -20px;
+
+    input[type="text"] {
+      width: 80%;
+    }
+  }
+}
+
+.no-books {
+  display: none;
+  text-align: center;
+  font-size: 28px;
+  color: #a8a8a8;
+  margin-top: 40px;
+  font-family: "PP Mori", sans-serif;
+  font-style: italic;
+}

@@ -1,0 +1,174 @@
+section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 800px;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  overflow: hidden;
+
+  @media screen and (max-width: 1200px) {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+}
+
+.content {
+  display: flex;
+  gap: 80px;
+  padding: 0 20px;
+  position: relative;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  transition: transform 0.3s ease-in-out;
+
+  .image {
+    height: 460px;
+    width: 270px;
+    position: relative;
+    overflow: hidden;
+
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .title {
+    font-family: "PP Mori", sans-serif;
+    position: absolute;
+    top: 340px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    text-align: center;
+    text-transform: uppercase;
+    width: 80%;
+    padding: 5px 10px;
+    border-radius: 5px;
+
+    // For Better Font Rendering while rotated
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: var(--black);
+}
+
+.card:nth-child(1) {
+  transform: rotate(-15deg);
+  top: 200px;
+
+  &:hover {
+    transform: rotate(-15deg) scale(1.05) !important;
+  }
+}
+
+.card:nth-child(2) {
+  transform: rotate(-10deg);
+  top: 100px;
+
+  &:hover {
+    transform: rotate(-10deg) scale(1.05) !important;
+  }
+}
+
+.card:nth-child(3) {
+  top: 50px;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.card:nth-child(5) {
+  transform: rotate(10deg);
+  top: 100px;
+
+  &:hover {
+    transform: rotate(10deg) scale(1.05) !important;
+  }
+}
+
+.card:nth-child(6) {
+  transform: rotate(15deg);
+  top: 200px;
+
+  &:hover {
+    transform: rotate(15deg) scale(1.05) !important;
+  }
+}
+
+#branch {
+  position: absolute;
+  top: -55%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  width: 115%;
+  height: 150%;
+  border-bottom: 2px solid black;
+}
+
+// Arrow for Small Screens
+.arrow-nav {
+  display: none;
+}
+
+@media screen and (max-width: 1200px) {
+  .arrow-nav {
+    font-family: "PP Mori", sans-serif;
+    position: absolute;
+    top: 102%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    width: 80%;
+    transition: opacity 0.5s ease-in-out;
+
+    #arrow {
+      font-size: 24px;
+      animation: slideArrow 1.5s infinite ease-in-out;
+    }
+  }
+
+  @keyframes slideArrow {
+    0% {
+      transform: translateX(-50%);
+    }
+    50% {
+      transform: translateX(-30%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
